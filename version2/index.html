@@ -1,1 +1,1053 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=emma-s-shopping-gemini.html"><title>Emma's Shopping</title><script>location.replace("emma-s-shopping-gemini.html")</script></head><body><a href="emma-s-shopping-gemini.html">Ouvrir le site</a></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Emma's Shopping — Douala</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f7f1e5;--cream-2:#efe4d0;--paper:#fffaf1;--ink:#211912;--muted:#746656;
+  --line:#ddcdb0;--gold:#9a7425;--gold-2:#c49a3d;--gold-3:#e6c87c;--dark:#19130d;
+  --ease:cubic-bezier(.19,1,.22,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Outfit,system-ui,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+button,a,input{font-family:inherit}
+button,a{min-height:40px}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;margin:0;line-height:1.02;font-weight:600}
+.wrap{width:min(1180px,100%);margin:0 auto;padding:0 20px}
+::selection{background:var(--gold-3);color:#241806}
+
+/* Navigation */
+.nav{position:fixed;inset:0 0 auto;z-index:55;height:66px;display:flex;align-items:center;gap:16px;
+  padding:0 22px;background:rgba(247,241,229,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(196,154,61,.35)}
+.nav-place{font-size:11.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.nav-links{margin:0 auto;display:flex;gap:2px}
+.nav-links button{background:none;border:0;color:var(--ink);font-size:14px;font-weight:500;letter-spacing:.08em;
+  padding:8px 13px;cursor:pointer;position:relative}
+.nav-links button::after{content:"";position:absolute;left:13px;right:13px;bottom:4px;height:1px;
+  background:var(--gold-2);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav-links button:hover::after{transform:scaleX(1)}
+.bag-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--gold-2);
+  background:var(--paper);color:var(--ink);border-radius:999px;padding:7px 8px 7px 15px;
+  font-size:14px;font-weight:600;cursor:pointer;flex:none;transition:background .25s,border-color .25s}
+.bag-btn:hover{background:#fff;border-color:var(--gold)}
+.bag-btn svg{color:var(--gold)}
+.bag-count{min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:var(--gold-2);
+  color:#211605;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+@keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.14)}100%{transform:scale(1)}}
+.bump{animation:bump .5s var(--ease)}
+
+/* Hero */
+.hero{position:relative;padding:118px 0 76px;overflow:hidden;
+  background:radial-gradient(720px 460px at 88% 8%,rgba(230,200,124,.5),transparent 65%),
+             linear-gradient(180deg,#faf4e8 0%,var(--cream) 72%,#f2e7d3 100%)}
+.hero::before{content:"";position:absolute;inset:18px;border:1px solid rgba(196,154,61,.35);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:58px;align-items:center}
+.hero-place{display:flex;align-items:center;gap:13px;color:var(--gold);font-size:12.5px;font-weight:700;
+  letter-spacing:.28em;text-transform:uppercase}
+.hero-place::before{content:"";width:46px;height:1px;background:var(--gold-2)}
+.hero h1{font-size:clamp(58px,8.2vw,104px);line-height:.94;font-weight:500;margin:24px 0 22px;letter-spacing:.002em}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero .lede{font-size:18px;line-height:1.68;color:#5f5142;max-width:46ch;margin:0 0 34px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;
+  padding:15px 29px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;
+  cursor:pointer;transition:transform .2s var(--ease),background .25s,border-color .25s,box-shadow .25s}
+.btn:active{transform:scale(.97)}
+.btn-dark{background:var(--dark);color:#f6e8c8;box-shadow:0 16px 34px rgba(25,19,13,.2)}
+.btn-dark:hover{transform:translateY(-2px)}
+.btn-outline{border-color:var(--gold-2);color:var(--ink);background:rgba(255,250,241,.65)}
+.btn-outline:hover{background:var(--paper);border-color:var(--gold)}
+.hero-meta{margin-top:28px;color:var(--muted);font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+.hero-photo{position:relative}
+.hero-photo::before{content:"";position:absolute;inset:0;border:1px solid var(--gold-2);
+  transform:translate(18px,18px);border-radius:4px}
+.hero-photo figure{position:relative;margin:0;overflow:hidden;border-radius:4px;background:var(--cream-2);
+  box-shadow:0 34px 70px rgba(74,54,20,.22)}
+.hero-photo img{width:100%;height:min(650px,72vh);min-height:480px;object-fit:cover;object-position:50% 50%}
+.hero-caption{position:absolute;z-index:2;left:-24px;bottom:34px;background:rgba(255,250,241,.94);
+  border:1px solid var(--line);padding:16px 20px;box-shadow:0 18px 38px rgba(74,54,20,.16)}
+.hero-caption small{display:block;color:var(--gold);font-size:10.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase}
+.hero-caption strong{font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:600;font-style:italic}
+
+/* Sections */
+section{padding:88px 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(44px,6vw,70px);font-weight:500}
+.sec-head h2 em{font-style:italic;color:var(--gold)}
+.sec-head p{margin:0;color:var(--muted);max-width:40ch;line-height:1.68;font-size:15.5px}
+.rule{height:1px;background:linear-gradient(90deg,var(--gold-2),rgba(196,154,61,0));margin:24px 0 0}
+
+/* Categories */
+.categories{padding-top:78px}
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.cat-card{position:relative;border:0;padding:0;text-align:left;cursor:pointer;overflow:hidden;
+  border-radius:6px;background:var(--dark);min-height:500px;color:#fff;
+  box-shadow:0 22px 48px rgba(74,54,20,.15)}
+.cat-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.cat-card:hover img{transform:scale(1.06)}
+.cat-card::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(20,14,8,.08) 35%,rgba(20,14,8,.82) 100%)}
+.cat-copy{position:absolute;z-index:2;left:26px;right:24px;bottom:26px}
+.cat-num{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:28px;color:var(--gold-3)}
+.cat-copy strong{display:block;font-family:"Cormorant Garamond",serif;font-size:52px;font-weight:600;line-height:1;margin:2px 0 8px}
+.cat-copy span{color:#eadfc8;font-size:14.5px;line-height:1.5}
+.cat-go{position:absolute;z-index:2;top:20px;right:20px;width:44px;height:44px;border-radius:50%;
+  border:1px solid rgba(230,200,124,.85);color:#f6e3ae;display:flex;align-items:center;justify-content:center;
+  font-size:19px;background:rgba(20,14,8,.28);transition:background .3s,color .3s}
+.cat-card:hover .cat-go{background:var(--gold-2);color:#211605}
+
+/* Collection */
+.collection{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);scroll-margin-top:66px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:38px 0 34px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;
+  padding:10px 22px;font-size:14.5px;font-weight:600;cursor:pointer;transition:all .25s}
+.chip:hover{border-color:var(--gold-2)}
+.chip.active{background:var(--dark);color:#f0d99c;border-color:var(--dark)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:#fffdf8;border:1px solid #e7dbc5;border-radius:8px;overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .55s var(--ease),box-shadow .55s var(--ease),border-color .35s}
+.card:hover{transform:translateY(-6px);box-shadow:0 26px 50px rgba(74,54,20,.15);border-color:#d3b878}
+.media{position:relative;aspect-ratio:1/1.08;background:var(--cream-2);overflow:hidden}
+.media>img,.media>video{width:100%;height:100%;object-fit:cover}
+.media>video{background:#17120d}
+.tag{position:absolute;top:12px;left:12px;z-index:3;background:rgba(25,19,13,.84);color:#efd79b;
+  font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  padding:6px 12px;border-radius:999px;pointer-events:none}
+.nav-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:38px;height:38px;min-height:38px;border-radius:50%;
+  border:0;background:rgba(255,250,241,.95);color:#2a2015;font-size:20px;line-height:1;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.nav-arrow:hover{background:var(--dark);color:#efd79b}
+.nav-arrow.prev{left:8px}.nav-arrow.next{right:8px}
+.dots{position:absolute;left:0;right:0;bottom:11px;z-index:3;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.65);box-shadow:0 1px 4px rgba(0,0,0,.4);transition:all .35s}
+.dots i.on{background:var(--gold-2);width:22px;border-radius:99px}
+.card-body{padding:19px 18px 20px;display:flex;flex-direction:column;gap:7px;flex:1}
+.card-body h3{font-size:25px;line-height:1.1}
+.card-body p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55;flex:1}
+.card-btns{margin-top:16px}
+.add-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  font-weight:600;font-size:14.5px;border-radius:999px;padding:11px 10px;min-height:52px;cursor:pointer;
+  text-decoration:none;transition:background .25s,color .25s,border-color .25s,transform .15s}
+.add-btn{background:var(--dark);color:#f6e8c8;border:1px solid var(--dark)}
+.add-btn:hover{background:#32261a}
+.add-btn:active{transform:scale(.98)}
+.add-btn svg{color:var(--gold-3)}
+.add-btn.in-bag{background:#f0e2c2;color:#6d5312;border-color:#dcc488}
+.add-btn.in-bag svg{color:#6d5312}
+.plus-badge{width:26px;height:26px;flex:none;border-radius:50%;background:var(--gold-2);color:#211605;
+  display:inline-flex;align-items:center;justify-content:center;font-size:19px;font-weight:700;line-height:1}
+.stepper{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;
+  background:#f0e2c2;border:1px solid #dcc488;border-radius:999px;padding:5px}
+.stepper button{width:40px;height:40px;min-height:40px;flex:none;border-radius:50%;border:0;cursor:pointer;
+  background:var(--dark);color:#f6e8c8;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center}
+.stepper button:active{transform:scale(.92)}
+.stepper .step-qty{flex:1;text-align:center;color:#6d5312;font-weight:700;font-size:15px;line-height:1.15}
+.stepper .step-qty small{display:block;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+@keyframes pop-in{0%{transform:scale(.92)}55%{transform:scale(1.04)}100%{transform:scale(1)}}
+.pop-in{animation:pop-in .38s var(--ease)}
+.fly-img{position:fixed;z-index:90;object-fit:cover;pointer-events:none;border:2px solid var(--gold-2);
+  box-shadow:0 18px 40px rgba(74,54,20,.35);transition:all .72s cubic-bezier(.5,-.1,.2,1)}
+.toast{position:fixed;z-index:95;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,140%);opacity:0;transition:transform .5s var(--ease),opacity .35s;
+  display:flex;align-items:center;gap:12px;background:var(--dark);color:#f6e8c8;border:1px solid var(--gold-2);
+  border-radius:999px;padding:10px 10px 10px 18px;box-shadow:0 22px 50px rgba(20,14,8,.35);
+  width:max-content;max-width:calc(100vw - 16px);font-size:14.5px;font-weight:600}
+.toast{pointer-events:none}
+.toast.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.toast .tick{color:var(--gold-3);display:flex;flex:none}
+.toast span{white-space:nowrap}
+.toast button{flex:none;border:0;cursor:pointer;background:var(--gold-2);color:#211605;font-weight:700;
+  border-radius:999px;padding:9px 16px;font-size:13.5px}
+
+/* Information */
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:50px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.info{padding:36px 34px 40px 0}
+.info+.info{border-left:1px solid var(--line);padding-left:34px}
+.info b{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:34px;color:var(--gold);font-weight:600}
+.info h3{font-size:34px;margin:12px 0 10px}
+.info p{margin:0;color:var(--muted);line-height:1.7;font-size:15px}
+.closing{text-align:center;padding:96px 20px;background:linear-gradient(180deg,var(--cream),#ecdfc6)}
+.closing h2{font-size:clamp(46px,7vw,76px);font-weight:500}
+.closing h2 em{font-style:italic;color:var(--gold)}
+.closing p{color:#5f5142;line-height:1.72;margin:20px auto 34px;max-width:50ch;font-size:16.5px}
+footer{background:var(--dark);color:#b8a888;padding:58px 20px calc(58px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  text-align:center;font-size:14.5px;line-height:1.95}
+footer .f-name{font-family:"Cormorant Garamond",serif;font-size:42px;color:#f7f1e5;font-weight:600;line-height:1.1}
+footer .f-name em{font-style:italic;color:var(--gold-3)}
+footer a{color:var(--gold-3);font-weight:600;text-decoration:none}
+
+/* Shopping bag */
+.scrim{position:fixed;inset:0;z-index:70;background:rgba(20,14,8,.62);backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity .45s ease}
+body.bag-open .scrim{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;z-index:71;height:100dvh;width:min(450px,96vw);background:var(--paper);
+  display:none;flex-direction:column;transform:translateX(106%);transition:transform .6s var(--ease);
+  box-shadow:-24px 0 60px rgba(20,14,8,.35)}
+.drawer.open{display:flex}
+body.bag-open .drawer{transform:none}
+.drawer-head{display:flex;align-items:center;gap:12px;padding:24px 24px 19px;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-size:38px;flex:1}
+.drawer-head h3 span{color:var(--gold);font-style:italic;font-size:27px}
+.x-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);
+  font-size:18px;cursor:pointer;flex:none}
+.x-btn:hover{background:var(--dark);color:#efd79b}
+.drawer-scroll{flex:1;overflow-y:auto;padding:8px 24px 24px}
+.bag-item{display:grid;grid-template-columns:80px 1fr auto;gap:15px;padding:17px 0;border-bottom:1px solid #eadfc9}
+.bag-item img{width:80px;height:88px;object-fit:cover;border-radius:5px;background:var(--cream-2)}
+.bag-item h4{margin:2px 0 3px;font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;line-height:1.12}
+.ci-cat{font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.qty{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;margin-top:10px;padding:2px;background:#fff}
+.qty button{width:30px;height:30px;min-height:30px;border-radius:50%;border:0;background:var(--cream);
+  font-size:16px;cursor:pointer;color:var(--ink);line-height:1}
+.qty b{min-width:28px;text-align:center;font-size:14.5px}
+.remove-btn{background:none;border:0;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;padding:6px 2px;align-self:start;text-decoration:underline}
+.remove-btn:hover{color:#9b3428}
+.bag-empty{text-align:center;padding:72px 16px;color:var(--muted)}
+.bag-empty .big{font-family:"Cormorant Garamond",serif;font-size:36px;color:var(--ink);font-weight:600;margin-bottom:10px}
+.bag-empty p{line-height:1.65;margin:0 0 26px}
+.area-field{display:block;margin-top:24px}
+.area-field span{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:9px}
+.area-field input{width:100%;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;
+  padding:14px 15px;font-size:15.5px;outline:none}
+.area-field input:focus{border-color:var(--gold-2);box-shadow:0 0 0 3px rgba(196,154,61,.16)}
+.summary{margin-top:24px;background:var(--cream);border:1px solid var(--line);border-radius:8px;padding:18px 19px}
+.summary h4{margin:0 0 12px;font-family:"Cormorant Garamond",serif;font-size:26px}
+.summary ol{margin:0;padding-left:22px;line-height:1.75;color:#4d4032;font-size:14.5px}
+.summary .area-line{margin:13px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;line-height:1.55}
+.summary .total-line{display:flex;justify-content:space-between;gap:16px;margin:13px 0 0;padding-top:13px;
+  border-top:1px solid var(--line);font-weight:700;font-size:15px}
+.summary .total-line b{color:var(--gold)}
+.drawer-foot{border-top:1px solid var(--line);background:var(--cream);
+  padding:20px 24px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.drawer-foot p{margin:0 0 14px;color:var(--muted);font-size:13.5px;line-height:1.55;text-align:center}
+.send-btn{display:flex;align-items:center;justify-content:center;gap:9px;background:var(--dark);color:#f6e8c8;
+  text-decoration:none;font-weight:700;font-size:16px;border-radius:999px;padding:16px;
+  box-shadow:0 14px 30px rgba(25,19,13,.22)}
+.send-btn:hover{background:#32261a}
+
+@media (max-width:1020px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .hero-grid{gap:38px}
+  .cat-card{min-height:430px}
+}
+@media (max-width:800px){
+  .nav{height:62px;padding:0 14px}
+  .nav-place{display:none}
+  .nav-links{margin:0}
+  .nav-links button{padding:8px 8px;font-size:13px;letter-spacing:.04em}
+  .bag-btn{margin-left:auto;padding-left:12px}
+  .hero{padding:96px 0 62px}
+  .hero::before{inset:9px}
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .hero h1{font-size:clamp(56px,16vw,76px)}
+  .hero .lede{font-size:16.5px}
+  .hero-ctas .btn{flex:1 1 100%;padding:15px 20px}
+  .hero-photo{margin-right:10px}
+  .hero-photo::before{transform:translate(10px,10px)}
+  .hero-photo img{height:480px;min-height:0}
+  .hero-caption{left:14px;bottom:16px;padding:12px 16px}
+  .hero-caption strong{font-size:24px}
+  section{padding:66px 0}
+  .cat-grid{grid-template-columns:1fr;gap:16px}
+  .cat-card{min-height:330px}
+  .cat-copy strong{font-size:46px}
+  .grid{grid-template-columns:1fr 1fr;gap:12px}
+  .card-body{padding:14px 13px 15px}
+  .card-body h3{font-size:20.5px}
+  .card-body p{font-size:12.5px}
+  .add-btn{font-size:12.5px;padding:11px 5px;gap:6px;white-space:nowrap}
+  .filters{gap:7px}
+  .chip{padding:9px 16px;font-size:13.5px}
+  .info-grid{grid-template-columns:1fr}
+  .info{padding:30px 0}
+  .info+.info{border-left:0;border-top:1px solid var(--line);padding-left:0}
+  .drawer-head,.drawer-scroll,.drawer-foot{padding-left:18px;padding-right:18px}
+  .bag-item{grid-template-columns:72px 1fr auto;gap:12px}
+  .bag-item img{width:72px;height:80px}
+}
+@media (max-width:390px){
+  .nav-links button{padding:8px 6px;font-size:12.5px}
+  .bag-btn .bag-word{display:none}
+  .grid{grid-template-columns:1fr}
+  .media{aspect-ratio:1/1.02}
+}
+
+/* Jumia-style corner + and favourite heart */
+.corner-ctl{position:absolute;right:10px;bottom:10px;z-index:5}
+.media.has-video .corner-ctl{bottom:54px}
+.corner-add{width:46px;height:46px;min-height:46px;border-radius:50%;border:2px solid rgba(255,250,241,.95);
+  background:#19130d;color:#fff;font-size:27px;font-weight:400;line-height:1;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(20,14,8,.35);padding:0 0 2px}
+.corner-add:active{transform:scale(.92)}
+.corner-stepper{display:flex;align-items:center;gap:2px;background:#19130d;color:#fff;border:2px solid rgba(255,250,241,.95);
+  border-radius:999px;padding:3px;box-shadow:0 8px 20px rgba(20,14,8,.35)}
+.corner-stepper button{width:38px;height:38px;min-height:38px;border-radius:50%;border:0;background:transparent;color:#fff;
+  font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.corner-stepper button:active{background:rgba(230,200,124,.3)}
+.corner-stepper b{min-width:24px;text-align:center;font-size:16px;color:#e6c87c}
+.fav-btn{position:absolute;top:10px;right:10px;z-index:5;width:40px;height:40px;min-height:40px;border-radius:50%;
+  border:1px solid rgba(221,205,176,.9);background:rgba(255,250,241,.95);color:#746656;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(20,14,8,.18);padding:0}
+.fav-btn svg{width:20px;height:20px}
+.fav-btn.on{color:#b3392e}
+.fav-btn.on svg{fill:#b3392e}
+.dots{bottom:14px;right:70px;left:10px;justify-content:flex-start;padding-left:4px}
+.favorites-sec{scroll-margin-top:66px}
+.fav-empty{margin-top:40px;border:1px dashed var(--gold-2);border-radius:8px;padding:44px 24px;text-align:center;color:var(--muted);line-height:1.65}
+.fav-empty .big{font-family:"Cormorant Garamond",serif;font-size:34px;color:var(--ink);font-weight:600}
+#favGrid{margin-top:40px}
+.shop-sec{scroll-margin-top:66px;background:var(--paper);border-top:1px solid var(--line)}
+.shop-card{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.shop-card>div{border:1px solid var(--line);border-radius:8px;padding:28px;background:#fffdf8}
+.shop-card small{display:block;color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin-bottom:10px}
+.shop-card strong{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:600;line-height:1.1}
+.shop-card p{color:var(--muted);line-height:1.65;margin:10px 0 0;font-size:14.5px}
+.shop-card a{color:var(--gold);font-weight:700;text-decoration:none}
+.categories{scroll-margin-top:66px}
+
+/* Fixed bottom navigation (mobile) */
+.tabbar{display:none}
+@media (max-width:800px){
+  .shop-card{grid-template-columns:1fr}
+  body{padding-bottom:calc(68px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .toast{bottom:calc(82px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:repeat(5,1fr);
+    background:rgba(255,250,241,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-top:1px solid var(--line);box-shadow:0 -8px 28px rgba(74,54,20,.12);
+    padding:6px 4px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .tab{position:relative;background:none;border:0;cursor:pointer;color:#5f5142;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;padding:4px 2px;min-height:54px}
+  .tab svg{width:23px;height:23px}
+  .tab.active{color:var(--gold)}
+  .tab-badge{position:absolute;top:0;left:calc(50% + 4px);min-width:19px;height:19px;padding:0 5px;border-radius:999px;
+    background:#b3392e;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .tab-badge[hidden]{display:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Shop navigation">
+  <span class="nav-place">Douala · Cameroon</span>
+  <div class="nav-links" id="navLinks"></div>
+  <button class="bag-btn" id="bagBtn" type="button" aria-label="Open your cart"></button>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-place">Douala, Cameroon</div>
+      <h1>Timeless <em>Luxury,</em><br>Curated for Douala.</h1>
+      <p class="lede">Shoes, perfumes and bags chosen piece by piece. Explore the collection, add pieces to your cart, and send your whole order in one message.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-dark" href="#collection">Explore Collection</a>
+        <button class="btn btn-outline" id="heroBag" type="button">View Your Cart</button>
+      </div>
+      <div class="hero-meta">+237 651 426 723</div>
+    </div>
+    <div class="hero-photo">
+      <figure>
+        <img src="img/img-e4cf79d822ce516f.jpg" alt="White croc-effect handbag with a gold bar clasp in its gift box" loading="eager">
+      </figure>
+      <div class="hero-caption"><small>Bags</small><strong>White croc-effect handbag</strong></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="categories" id="categories" aria-label="Categories">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Three <em>collections</em></h2>
+        <p>Begin with the piece you are looking for — shoes for the entrance, a perfume to remember, or the bag that completes the outfit.</p>
+      </div>
+      <div class="rule"></div>
+      <div class="cat-grid" id="catGrid"></div>
+    </div>
+  </section>
+
+  <section class="collection" id="collection" aria-label="The Collection">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>The <em>Collection</em></h2>
+        <p>Tap the round + on a photo to add it to your cart, or the heart to keep it in your favorites, then send your whole order from your cart in one message.</p>
+      </div>
+      <div class="rule"></div>
+      <div class="filters" id="filters" aria-label="Filter the collection"></div>
+      <div class="grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <section aria-label="Ordering information">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Ordering, <em>simply</em></h2>
+        <p>Your selection travels in one clear message, so nothing is lost between the collection and the conversation.</p>
+      </div>
+      <div class="info-grid">
+        <div class="info">
+          <b>01</b>
+          <h3>Choose your pieces</h3>
+          <p>Look through the photographs and videos, then add every piece you like to your cart.</p>
+        </div>
+        <div class="info">
+          <b>02</b>
+          <h3>Send your order</h3>
+          <p>One tap prepares a single numbered message with your pieces and quantities, ready to send to Emma's Shopping.</p>
+        </div>
+        <div class="info">
+          <b>03</b>
+          <h3>Douala, Cameroon</h3>
+          <p>Add your neighbourhood in Douala if you wish, then ask Emma's Shopping about delivery arrangements for your order.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="favorites-sec" id="favorites" aria-label="Favorites">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Your <em>Favorites</em></h2>
+        <p>The pieces you marked with a heart, gathered in one place.</p>
+      </div>
+      <div class="rule"></div>
+      <div id="favEmpty" class="fav-empty">
+        <div class="big">No favorites yet</div>
+        <p>Tap the heart on any product photo and it will appear here.</p>
+      </div>
+      <div class="grid" id="favGrid"></div>
+    </div>
+  </section>
+
+  <section class="shop-sec" id="shop" aria-label="Shop and contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Emma's <em>Shopping</em></h2>
+        <p>Shoes, perfumes and bags in Douala, Cameroon.</p>
+      </div>
+      <div class="rule"></div>
+      <div class="shop-card">
+        <div><small>Location</small><strong>Douala, Cameroon</strong><p>Add your neighbourhood in Douala in your cart if you wish, and ask about delivery arrangements for your order.</p></div>
+        <div><small>Contact</small><strong><a id="shopPhone" target="_blank" rel="noopener">+237 651 426 723</a></strong><p>Orders are sent from your cart, in one numbered message with your pieces and quantities.</p></div>
+        <div><small>The shop</small><strong>Shoes · Perfumes · Bags</strong><p>Derbies, loafers, sneakers and boots, four fragrances, and handbag sets chosen piece by piece.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="closing">
+    <h2>Seen something<br>you <em>love?</em></h2>
+    <p>Add it to your cart, then send your whole order to Emma's Shopping in Douala in one message.</p>
+    <button class="btn btn-dark" id="closingBag" type="button">View Your Cart</button>
+  </div>
+</main>
+
+<footer>
+  <div class="f-name">Emma's <em>Shopping</em></div>
+  Shoes · Perfumes · Bags<br>
+  Douala, Cameroon<br>
+  <a id="footWa" target="_blank" rel="noopener">+237 651 426 723</a>
+</footer>
+
+
+<nav class="tabbar" id="tabbar" aria-label="Main">
+  <button class="tab active" type="button" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 3l9 8.5"/><path d="M5.5 10v10h13V10"/><path d="M9.5 20v-6h5v6"/></svg><span>Home</span></button>
+  <button class="tab" type="button" data-tab="categories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Categories</span></button>
+  <button class="tab" type="button" data-tab="cart" id="tabCart" aria-label="Open your cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.5l2.2 11.2a1.6 1.6 0 0 0 1.6 1.3h7.9a1.6 1.6 0 0 0 1.6-1.3L20.5 8H6"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17.5" cy="20.5" r="1.3"/></svg><span>Cart</span><span class="tab-badge" id="tabCartCount" hidden>0</span></button>
+  <button class="tab" type="button" data-tab="favorites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.6A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 8.5 3.2c0 5.8-8.5 10.9-8.5 10.9z"/></svg><span>Favorites</span></button>
+  <button class="tab" type="button" data-tab="shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12v8h13v-8"/><path d="M9.5 20v-5h5v5"/></svg><span>Shop</span></button>
+</nav>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Your Cart">
+  <div class="drawer-head">
+    <h3>Your Cart <span id="drawerCount"></span></h3>
+    <button class="x-btn" id="drawerClose" type="button" aria-label="Close your cart">✕</button>
+  </div>
+  <div class="drawer-scroll">
+    <div id="bagItems"></div>
+    <div id="bagDetails">
+      <label class="area-field">
+        <span>Your neighbourhood in Douala (optional)</span>
+        <input id="areaInput" type="text" autocomplete="address-level3" placeholder="For example: Bonanjo, Akwa, Bonabéri…">
+      </label>
+      <div class="summary" aria-live="polite">
+        <h4>Order summary</h4>
+        <ol id="summaryList"></ol>
+        <p class="total-line"><span>Total items</span><b id="summaryTotal"></b></p>
+        <p class="area-line" id="summaryArea" hidden></p>
+      </div>
+    </div>
+  </div>
+  <div class="drawer-foot" id="drawerFoot">
+    <p>One tap sends this whole numbered list to Emma's Shopping in a single message.</p>
+    <a class="send-btn" id="sendOrder" target="_blank" rel="noopener"></a>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+var WA_NUMBER = "237651426723";
+var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var BAG_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3L5 8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>';
+var CHECK_ICON = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
+
+function waLink(text){
+  return "https://wa.me/237651426723?text=" + encodeURIComponent(text);
+}
+
+var CATEGORIES = [
+  {id:"shoes", number:"01.", label:"Shoes", img:"img/img-f986121e144df069.jpg",
+   alt:"Black and white tassel loafers", note:"Derbies, loafers, sneakers and lug-sole boots."},
+  {id:"perfumes", number:"02.", label:"Perfumes", img:"img/img-d72324a1b21616ee.jpg",
+   alt:"Invicto Absolu perfume with its black, white and gold box", note:"Four fragrances, from gold wings to warm vanilla."},
+  {id:"bags", number:"03.", label:"Bags", img:"img/img-30f7958506eb9386.jpg",
+   alt:"Burgundy-red and pink handbag with matching wallet and strap", note:"Handbag sets, croc-effect pieces and quilted bags."}
+];
+
+var PRODUCTS = [
+  {cat:"shoes", name:"Black patent chunky derbies", note:"Glossy lace-ups on a thick lug sole, with a silver bar at the toe.",
+   photos:["img/img-a2d854b5a76c025a.jpg","img/img-388f386351be161a.jpg","img/img-f049683c3a0ec334.jpg","img/img-eee5d6d132f8997c.jpg","img/img-bfb1d64a0e4b0176.jpg","img/img-b918afd29203f5df.jpg","img/img-f371c1b1da6e828f.jpg"]},
+  {cat:"shoes", name:"Black & white tassel loafers", note:"Two-tone loafers with tassels and a chunky sole.",
+   photos:["img/img-f986121e144df069.jpg","img/img-0a11c0a83de1328e.jpg","img/img-f6316116dfdfb3ea.jpg","img/img-d05ec86e6ff1e84b.jpg"]},
+  {cat:"shoes", name:"Black suede tassel loafers", note:"Soft black suede, tassels and a striped welt.",
+   photos:["img/img-0df0ff9a2f2a9a3b.jpg","img/img-f6c69430fbd73637.jpg"]},
+  {cat:"shoes", name:"Brown suede tassel loafers", note:"The same tassel loafer in deep brown suede.",
+   photos:["img/img-f68f8c592f62dd8b.jpg","img/img-92e921ee99c9e4bd.jpg"]},
+  {cat:"shoes", name:"Black embellished patent loafers", note:"Shiny black loafers with a textured panel and metal detail.",
+   photos:["img/img-278feba9710e391c.jpg","img/img-313a1a41c2f29148.jpg"]},
+  {cat:"shoes", name:"Black slip-on shoes", note:"Smooth black slip-ons on a thick cushioned sole.",
+   photos:["img/img-5da565067e342c67.jpg","img/img-819b69a95dbb7b7b.jpg"]},
+  {cat:"shoes", name:"Black & orange knit sneakers", note:"Knitted black sneakers with orange trim and sole.",
+   photos:["img/img-5a05fcb8245a098a.jpg","img/img-cd3bdcbbc3ef0f58.jpg","img/img-b34fe0f4d5269c5f.jpg"]},
+  {cat:"shoes", name:"Cream low-top sneakers", note:"Cream and beige low-tops with a gum-coloured sole.",
+   photos:["img/img-5320161adf250afe.jpg","img/img-9bde10a62fcd0a05.jpg"]},
+  {cat:"shoes", name:"Colourful running sneakers", note:"Silver mesh runners with purple, green and orange flashes.",
+   photos:["img/img-4a8dfc556a010ff4.jpg","img/img-5612f7067844ee24.jpg","img/img-5be7d228f60197f4.jpg"]},
+  {cat:"shoes", name:"Green running sneakers", note:"Dark green knit runners with orange details and a white sole.",
+   photos:["img/img-fdc0ae5d43292c87.jpg","img/img-8fa3598fa0e5b982.jpg","img/img-5f5e01e9c58e1bbb.jpg"]},
+  {cat:"shoes", name:"Beige chunky Chelsea boots", note:"Sand-coloured ankle boots on a bold lug sole.",
+   photos:["img/img-6b13d59dc1683ec8.jpg","img/img-5bace4fa37a7955c.jpg","img/img-72ce20bfed1a3d23.jpg"]},
+  {cat:"shoes", name:"Pink chunky Chelsea boots", note:"The same lug-sole ankle boot in bright pink.",
+   photos:["img/img-3132120bbff40ee0.jpg","img/img-2f8ed50e5a98303c.jpg","img/img-8f7968bd025daac8.jpg"]},
+
+  {cat:"perfumes", name:"Invicto Absolu", note:"Victorious Absolu, eau de parfum 100 ml — black bottle, gold wings.",
+   photos:["img/img-d72324a1b21616ee.jpg","img/img-7038ee347e4f30b8.jpg"]},
+  {cat:"perfumes", name:"Invicto Elixir", note:"Victorious Elixir, eau de parfum 100 ml — deep blue bottle.",
+   photos:["img/img-d55c43dcf13dc285.jpg"]},
+  {cat:"perfumes", name:"Hayaati Beau", note:"Teal bottle and matching box with gold lettering.",
+   photos:["img/img-695a009b4309b7ef.jpg","img/img-dd452394748c986e.jpg"]},
+  {cat:"perfumes", name:"Sexy Vanilla", note:"A warm vanilla fragrance in a cream and gold bottle.",
+   photos:["img/img-2e8c461799495ea8.jpg"]},
+
+  {cat:"bags", name:"Red & pink handbag set", note:"Burgundy-red handbag with a pink band, matching wallet and strap.",
+   photos:["img/img-30f7958506eb9386.jpg","img/img-65a03e5d57c602f5.jpg"]},
+  {cat:"bags", name:"Mustard yellow handbag set", note:"Golden-yellow handbag with matching wallet and shoulder strap.",
+   photos:["img/img-36949ea068becf19.jpg","img/img-834c97a49ba73aec.jpg"]},
+  {cat:"bags", name:"Black handbag with matching purse", note:"Whipstitched flap, gold medallion clasp, shown with its purse and strap.",
+   photos:["img/img-ebd3a1a0ad2d4ef5.jpg"]},
+  {cat:"bags", name:"White croc-effect handbag", note:"Glossy white croc-effect bag with a gold bar clasp, in its gift box.",
+   photos:["img/img-e4cf79d822ce516f.jpg","img/img-2c8a57ad99c47e93.jpg"]},
+  {cat:"bags", name:"Croc-effect mini bags", note:"Silver, green, red, brown, gold and white — tell us your colour.",
+   photos:["img/img-ad5daf1d039071a5.jpg"]},
+  {cat:"bags", name:"Black crossbody bag", note:"Rounded black shoulder bag with a wide beige strap and a slim spare strap.",
+   photos:["img/img-0af761fadc2591ca.jpg","img/img-052dfa99f5e1c081.jpg","img/img-89ccac6d917b6f7f.jpg","img/img-459e222d3a6c2bbc.jpg","img/img-29f61cf3dc83bb21.jpg"]},
+  {cat:"bags", name:"Tan shoulder bag", note:"Warm tan version of the rounded shoulder bag.",
+   photos:["img/img-c28cd5b13e524c1f.jpg","img/img-89918d289395b17c.jpg"]},
+  {cat:"bags", name:"Green quilted mini bag", note:"Diamond-quilted green bag with gold zips and a round handle — watch the video.",
+   photos:[], video:"video/video-21c09ab027cfc8ff.mp4", poster:"img/img-cb5e69f9b88316d3.jpg"},
+  {cat:"bags", name:"Black quilted mini bag", note:"The quilted mini bag in black, with gold hardware — watch the video.",
+   photos:[], video:"video/video-3d7351473e89728d.mp4", poster:"img/img-cdaf48cc66b49edd.jpg"}
+];
+PRODUCTS.forEach(function(product, index){ product.id = index; product.photoAt = 0; });
+
+function categoryLabel(id){
+  return CATEGORIES.filter(function(category){ return category.id === id; })[0].label;
+}
+function thumbOf(product){ return product.video ? product.poster : product.photos[0]; }
+
+/* Shopping bag state for this visit */
+var bag = {};
+var bagOrder = [];
+var activeFilter = "all";
+var favorites = {};
+var HEART_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.6A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 8.5 3.2c0 5.8-8.5 10.9-8.5 10.9z"/></svg>';
+function syncHearts(){
+  document.querySelectorAll("[data-fav-id]").forEach(function(btn){
+    var on = !!favorites[btn.dataset.favId];
+    btn.classList.toggle("on", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.setAttribute("aria-label", (on ? "Remove the " : "Add the ") + PRODUCTS[btn.dataset.favId].name + (on ? " from your favorites" : " to your favorites"));
+  });
+}
+function renderFavorites(){
+  var list = PRODUCTS.filter(function(product){ return favorites[product.id]; });
+  document.getElementById("favEmpty").style.display = list.length ? "none" : "block";
+  var grid = document.getElementById("favGrid");
+  grid.innerHTML = "";
+  list.forEach(function(product){ grid.appendChild(productCard(product)); });
+  syncHearts();
+}
+
+function bagCount(){
+  return bagOrder.reduce(function(total, id){ return total + bag[id]; }, 0);
+}
+function areaValue(){
+  return document.getElementById("areaInput").value.trim();
+}
+function orderLines(){
+  return bagOrder.map(function(id){
+    return PRODUCTS[id].name + (bag[id] > 1 ? " × " + bag[id] : "");
+  });
+}
+function bagMessage(){
+  var lines = orderLines().map(function(line, index){ return (index + 1) + ". " + line; });
+  var message = "Hello Emma's Shopping, I would like to order:\n" + lines.join("\n") +
+    "\nTotal items: " + bagCount();
+  if (areaValue()) message += "\nMy neighbourhood in Douala: " + areaValue();
+  return message + "\nThank you!";
+}
+function removeFromBag(id){
+  delete bag[id];
+  bagOrder = bagOrder.filter(function(itemId){ return itemId !== id; });
+}
+function setQty(id, qty){
+  if (qty <= 0) removeFromBag(id); else bag[id] = qty;
+  renderBag();
+}
+function syncCardControl(container){
+  var id = Number(container.dataset.cardControl);
+  var product = PRODUCTS[id];
+  container.innerHTML = "";
+  if (!bag[id]){
+    var add = document.createElement("button");
+    add.type = "button";
+    add.className = "corner-add";
+    add.textContent = "+";
+    add.setAttribute("aria-label", "Add the " + product.name + " to your cart");
+    add.addEventListener("click", function(){ addToBag(id, container); });
+    container.appendChild(add);
+    return;
+  }
+  var stepper = document.createElement("div");
+  stepper.className = "corner-stepper";
+  var minus = document.createElement("button");
+  minus.type = "button";
+  minus.textContent = "\u2212";
+  minus.setAttribute("aria-label", bag[id] === 1 ?
+    "Remove the " + product.name + " from your cart" : "One less " + product.name);
+  minus.addEventListener("click", function(){ setQty(id, bag[id] - 1); });
+  var qty = document.createElement("b");
+  qty.textContent = bag[id];
+  qty.setAttribute("aria-label", bag[id] + " in your cart");
+  var plus = document.createElement("button");
+  plus.type = "button";
+  plus.textContent = "+";
+  plus.setAttribute("aria-label", "One more " + product.name);
+  plus.addEventListener("click", function(){ setQty(id, bag[id] + 1); bumpBag(); });
+  stepper.appendChild(minus);
+  stepper.appendChild(qty);
+  stepper.appendChild(plus);
+  container.appendChild(stepper);
+}
+function bumpBag(){
+  [document.getElementById("bagBtn"), document.getElementById("tabCart")].forEach(function(button){
+    if (!button) return;
+    button.classList.remove("bump");
+    void button.offsetWidth;
+    button.classList.add("bump");
+  });
+}
+var toastTimer = null;
+function showToast(product){
+  var toast = document.getElementById("toast");
+  toast.innerHTML = "";
+  var tick = document.createElement("span");
+  tick.className = "tick";
+  tick.innerHTML = CHECK_ICON;
+  var text = document.createElement("span");
+  text.textContent = "Added to your cart";
+  text.title = product.name;
+  var view = document.createElement("button");
+  view.type = "button";
+  view.textContent = "View Cart (" + bagCount() + ")";
+  view.addEventListener("click", function(){
+    toast.classList.remove("show");
+    openBag();
+  });
+  toast.appendChild(tick);
+  toast.appendChild(text);
+  toast.appendChild(view);
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3200);
+}
+function flyToBag(product, container){
+  if (REDUCED || !container) { bumpBag(); return; }
+  var card = container.closest(".card");
+  var source = card ? card.querySelector(".media") : null;
+  if (!source) { bumpBag(); return; }
+  var from = source.getBoundingClientRect();
+  var tab = document.getElementById("tabCart");
+  var target = (tab && tab.offsetParent !== null) ? tab : document.getElementById("bagBtn");
+  var to = target.getBoundingClientRect();
+  var fly = document.createElement("img");
+  fly.src = thumbOf(product);
+  fly.alt = "";
+  fly.className = "fly-img";
+  fly.style.left = from.left + "px";
+  fly.style.top = from.top + "px";
+  fly.style.width = from.width + "px";
+  fly.style.height = from.height + "px";
+  fly.style.borderRadius = "8px";
+  fly.style.opacity = "1";
+  document.body.appendChild(fly);
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      fly.style.left = (to.left + to.width / 2 - 16) + "px";
+      fly.style.top = (to.top + to.height / 2 - 16) + "px";
+      fly.style.width = "32px";
+      fly.style.height = "32px";
+      fly.style.borderRadius = "50%";
+      fly.style.opacity = ".35";
+    });
+  });
+  setTimeout(function(){ fly.remove(); bumpBag(); }, 760);
+}
+function renderBag(){
+  var count = bagCount();
+  document.getElementById("bagBtn").innerHTML =
+    BAG_ICON + "<span class='bag-word'>Cart</span><span class='bag-count'>" + count + "</span>";
+  document.getElementById("drawerCount").textContent = count ? "(" + count + ")" : "";
+  var badge = document.getElementById("tabCartCount");
+  badge.textContent = count;
+  badge.hidden = !count;
+  document.querySelectorAll("[data-card-control]").forEach(syncCardControl);
+
+  var root = document.getElementById("bagItems");
+  root.innerHTML = "";
+  document.getElementById("bagDetails").style.display = count ? "block" : "none";
+  document.getElementById("drawerFoot").style.display = count ? "block" : "none";
+
+  if (!count){
+    root.innerHTML = "<div class='bag-empty'><div class='big'>Your cart is empty</div>" +
+      "<p>Add the pieces you like as you browse, then send them all in one message.</p></div>";
+    var browse = document.createElement("button");
+    browse.type = "button";
+    browse.className = "btn btn-dark";
+    browse.textContent = "Explore Collection";
+    browse.addEventListener("click", function(){
+      closeBag();
+      document.getElementById("collection").scrollIntoView({behavior: REDUCED ? "auto" : "smooth"});
+    });
+    root.querySelector(".bag-empty").appendChild(browse);
+    return;
+  }
+
+  bagOrder.forEach(function(id){
+    var product = PRODUCTS[id];
+    var row = document.createElement("div");
+    row.className = "bag-item";
+
+    var image = document.createElement("img");
+    image.loading="lazy"; image.decoding="async"; image.src = thumbOf(product); image.alt = product.name;
+
+    var middle = document.createElement("div");
+    var category = document.createElement("span");
+    category.className = "ci-cat";
+    category.textContent = categoryLabel(product.cat);
+    var title = document.createElement("h4");
+    title.textContent = product.name;
+    middle.appendChild(category);
+    middle.appendChild(title);
+
+    var quantity = document.createElement("div");
+    quantity.className = "qty";
+    var minus = document.createElement("button");
+    minus.type = "button";
+    minus.textContent = "−";
+    minus.setAttribute("aria-label", "One less " + product.name);
+    var number = document.createElement("b");
+    number.textContent = bag[id];
+    var plus = document.createElement("button");
+    plus.type = "button";
+    plus.textContent = "+";
+    plus.setAttribute("aria-label", "One more " + product.name);
+    minus.addEventListener("click", function(){ setQty(id, bag[id] - 1); });
+    plus.addEventListener("click", function(){ setQty(id, bag[id] + 1); });
+    quantity.appendChild(minus);
+    quantity.appendChild(number);
+    quantity.appendChild(plus);
+    middle.appendChild(quantity);
+
+    var remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "remove-btn";
+    remove.textContent = "Remove";
+    remove.setAttribute("aria-label", "Remove the " + product.name + " from your cart");
+    remove.addEventListener("click", function(){ removeFromBag(id); renderBag(); });
+
+    row.appendChild(image);
+    row.appendChild(middle);
+    row.appendChild(remove);
+    root.appendChild(row);
+  });
+
+  var summary = document.getElementById("summaryList");
+  summary.innerHTML = "";
+  orderLines().forEach(function(line){
+    var item = document.createElement("li");
+    item.textContent = line;
+    summary.appendChild(item);
+  });
+  document.getElementById("summaryTotal").textContent = count;
+  var summaryArea = document.getElementById("summaryArea");
+  summaryArea.hidden = !areaValue();
+  summaryArea.textContent = areaValue() ? "Neighbourhood in Douala: " + areaValue() : "";
+
+  var send = document.getElementById("sendOrder");
+  send.href = waLink(bagMessage());
+  send.textContent = "Send Order";
+}
+function addToBag(id, container){
+  if (!bag[id]){ bag[id] = 1; bagOrder.push(id); }
+  renderBag();
+  if (container){
+    container.classList.remove("pop-in");
+    void container.offsetWidth;
+    container.classList.add("pop-in");
+  }
+  flyToBag(PRODUCTS[id], container);
+  showToast(PRODUCTS[id]);
+}
+function openBag(){
+  var drawer = document.getElementById("drawer");
+  drawer.classList.add("open");
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){ document.body.classList.add("bag-open"); });
+  });
+  document.body.style.overflow = "hidden";
+  document.getElementById("drawerClose").focus();
+}
+function closeBag(){
+  document.body.classList.remove("bag-open");
+  document.body.style.overflow = "";
+  setTimeout(function(){
+    if (!document.body.classList.contains("bag-open")){
+      document.getElementById("drawer").classList.remove("open");
+    }
+  }, 620);
+}
+document.getElementById("bagBtn").addEventListener("click", openBag);
+document.getElementById("drawerClose").addEventListener("click", closeBag);
+document.getElementById("scrim").addEventListener("click", closeBag);
+document.getElementById("areaInput").addEventListener("input", renderBag);
+document.addEventListener("keydown", function(event){
+  if (event.key === "Escape" && document.body.classList.contains("bag-open")) closeBag();
+});
+
+/* Bag buttons and shop phone number */
+var hello = waLink("Hello Emma's Shopping, I found your shop online and I would like to know more about your products.");
+document.getElementById("heroBag").addEventListener("click", openBag);
+document.getElementById("closingBag").addEventListener("click", openBag);
+document.getElementById("footWa").href = hello;
+document.getElementById("shopPhone").href = hello;
+
+/* Navigation and categories */
+function goToCollection(filter){
+  setFilter(filter);
+  document.getElementById("collection").scrollIntoView({behavior: REDUCED ? "auto" : "smooth"});
+}
+CATEGORIES.forEach(function(category){
+  var navButton = document.createElement("button");
+  navButton.type = "button";
+  navButton.textContent = category.label;
+  navButton.addEventListener("click", function(){ goToCollection(category.id); });
+  document.getElementById("navLinks").appendChild(navButton);
+
+  var card = document.createElement("button");
+  card.type = "button";
+  card.className = "cat-card";
+  card.setAttribute("aria-label", "Explore " + category.label);
+  var image = document.createElement("img");
+    image.loading="lazy"; image.decoding="async"; image.src = category.img; image.alt = category.alt;
+  var arrow = document.createElement("span");
+  arrow.className = "cat-go";
+  arrow.textContent = "↗";
+  arrow.setAttribute("aria-hidden", "true");
+  var copy = document.createElement("span");
+  copy.className = "cat-copy";
+  var number = document.createElement("span");
+  number.className = "cat-num";
+  number.textContent = category.number;
+  var title = document.createElement("strong");
+  title.textContent = category.label;
+  var note = document.createElement("span");
+  note.textContent = category.note;
+  copy.appendChild(number);
+  copy.appendChild(title);
+  copy.appendChild(note);
+  card.appendChild(image);
+  card.appendChild(arrow);
+  card.appendChild(copy);
+  card.addEventListener("click", function(){ goToCollection(category.id); });
+  document.getElementById("catGrid").appendChild(card);
+});
+
+/* Collection */
+var FILTERS = [
+  {id:"all", label:"All Pieces"},
+  {id:"shoes", label:"Shoes"},
+  {id:"perfumes", label:"Perfumes"},
+  {id:"bags", label:"Bags"}
+];
+FILTERS.forEach(function(filter){
+  var button = document.createElement("button");
+  button.type = "button";
+  button.className = "chip" + (filter.id === "all" ? " active" : "");
+  button.dataset.filter = filter.id;
+  button.textContent = filter.label;
+  button.setAttribute("aria-pressed", filter.id === "all" ? "true" : "false");
+  button.addEventListener("click", function(){ setFilter(filter.id); });
+  document.getElementById("filters").appendChild(button);
+});
+function setFilter(filter){
+  activeFilter = filter;
+  document.querySelectorAll("[data-filter]").forEach(function(button){
+    var selected = button.dataset.filter === filter;
+    button.classList.toggle("active", selected);
+    button.setAttribute("aria-pressed", selected ? "true" : "false");
+  });
+  renderProducts();
+}
+function productCard(product){
+  var card = document.createElement("article");
+  card.className = "card";
+
+  var media = document.createElement("div");
+  media.className = "media";
+  var tag = document.createElement("span");
+  tag.className = "tag";
+  tag.textContent = categoryLabel(product.cat);
+
+  if (product.video){
+    media.classList.add("has-video");
+    var video = document.createElement("video");
+    video.src = product.video;
+    video.poster = product.poster;
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = "none";
+    video.setAttribute("aria-label", "Video of the " + product.name);
+    media.appendChild(video);
+  } else {
+    var image = document.createElement("img");
+    image.loading="lazy"; image.decoding="async"; image.src = product.photos[product.photoAt]; image.alt = product.name;
+    media.appendChild(image);
+
+    if (product.photos.length > 1){
+      var dots = document.createElement("span");
+      dots.className = "dots";
+      dots.setAttribute("aria-hidden", "true");
+      product.photos.forEach(function(_, index){
+        var dot = document.createElement("i");
+        if (index === product.photoAt) dot.className = "on";
+        dots.appendChild(dot);
+      });
+      function showPhoto(direction){
+        product.photoAt = (product.photoAt + direction + product.photos.length) % product.photos.length;
+        image.src = product.photos[product.photoAt];
+        Array.prototype.forEach.call(dots.children, function(dot, index){
+          dot.classList.toggle("on", index === product.photoAt);
+        });
+      }
+      var previous = document.createElement("button");
+      previous.type = "button";
+      previous.className = "nav-arrow prev";
+      previous.textContent = "‹";
+      previous.setAttribute("aria-label", "Previous photo of the " + product.name);
+      previous.addEventListener("click", function(){ showPhoto(-1); });
+      var next = document.createElement("button");
+      next.type = "button";
+      next.className = "nav-arrow next";
+      next.textContent = "›";
+      next.setAttribute("aria-label", "Next photo of the " + product.name);
+      next.addEventListener("click", function(){ showPhoto(1); });
+      media.appendChild(previous);
+      media.appendChild(next);
+      media.appendChild(dots);
+    }
+  }
+  media.appendChild(tag);
+  var heart = document.createElement("button");
+  heart.type = "button";
+  heart.className = "fav-btn";
+  heart.dataset.favId = product.id;
+  heart.innerHTML = HEART_ICON;
+  heart.addEventListener("click", function(){
+    if (favorites[product.id]) delete favorites[product.id]; else favorites[product.id] = true;
+    renderFavorites();
+  });
+  media.appendChild(heart);
+  var corner = document.createElement("div");
+  corner.className = "corner-ctl";
+  corner.dataset.cardControl = product.id;
+  syncCardControl(corner);
+  media.appendChild(corner);
+
+  var body = document.createElement("div");
+  body.className = "card-body";
+  var title = document.createElement("h3");
+  title.textContent = product.name;
+  var note = document.createElement("p");
+  note.textContent = product.note;
+  body.appendChild(title);
+  body.appendChild(note);
+  card.appendChild(media);
+  card.appendChild(body);
+  return card;
+}
+function renderProducts(){
+  var grid = document.getElementById("productGrid");
+  grid.innerHTML = "";
+  PRODUCTS.filter(function(product){
+    return activeFilter === "all" || product.cat === activeFilter;
+  }).forEach(function(product){ grid.appendChild(productCard(product)); });
+  syncHearts();
+}
+
+/* Fixed bottom navigation */
+document.querySelectorAll("#tabbar .tab").forEach(function(tab){
+  tab.addEventListener("click", function(){
+    var name = tab.dataset.tab;
+    if (name === "cart"){ openBag(); return; }
+    document.querySelectorAll("#tabbar .tab").forEach(function(t){ t.classList.toggle("active", t === tab); });
+    var behavior = REDUCED ? "auto" : "smooth";
+    if (name === "home") window.scrollTo({top: 0, behavior: behavior});
+    else document.getElementById(name).scrollIntoView({behavior: behavior});
+  });
+});
+
+renderProducts();
+renderFavorites();
+renderBag();
+</script>
+</body>
+</html>
