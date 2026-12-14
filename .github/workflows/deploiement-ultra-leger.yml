@@ -1,0 +1,28 @@
+name: Déploiement des versions ultra-légères
+on:
+  push:
+    paths:
+      - ".github/workflows/deploiement-ultra-leger.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e
+          rm -rf /tmp/ultra
+          mkdir -p /tmp/ultra
+          unzip -q emma-s-shopping-ultra-leger.zip -d /tmp/ultra
+          test -d /tmp/ultra/version1
+          test -d /tmp/ultra/version2
+          rm -rf version1 version2
+          cp -R /tmp/ultra/version1 /tmp/ultra/version2 .
+          rm emma-s-shopping-ultra-leger.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Remplace version1 et version2 par les versions ultra-legeres"
+          git push
