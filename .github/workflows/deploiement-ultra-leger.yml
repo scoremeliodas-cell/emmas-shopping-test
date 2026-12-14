@@ -16,10 +16,18 @@ jobs:
           rm -rf /tmp/ultra
           mkdir -p /tmp/ultra
           unzip -q emma-s-shopping-ultra-leger.zip -d /tmp/ultra
-          test -d /tmp/ultra/version1
-          test -d /tmp/ultra/version2
+          find /tmp/ultra -maxdepth 3 -type d -print
+          SRC1="$(find /tmp/ultra -type d -name version1 -print -quit)"
+          SRC2="$(find /tmp/ultra -type d -name version2 -print -quit)"
+          echo "SRC1=$SRC1"
+          echo "SRC2=$SRC2"
+          test -n "$SRC1"
+          test -n "$SRC2"
+          test -f "$SRC1/index.html"
+          test -f "$SRC2/index.html"
           rm -rf version1 version2
-          cp -R /tmp/ultra/version1 /tmp/ultra/version2 .
+          cp -R "$SRC1" version1
+          cp -R "$SRC2" version2
           rm emma-s-shopping-ultra-leger.zip
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
