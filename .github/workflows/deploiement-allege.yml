@@ -1,0 +1,41 @@
+name: Deploiement versions allegees
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extraire et remplacer version1 et version2
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/allege
+          mkdir -p /tmp/allege
+          unzip -q emma-s-shopping-allege.zip -d /tmp/allege
+          find /tmp/allege -maxdepth 3 -print | sort
+          SRC=/tmp/allege
+          if [ ! -d "$SRC/version1" ]; then
+            FOUND=$(find /tmp/allege -maxdepth 3 -type d -name version1 | head -n 1)
+            test -n "$FOUND"
+            SRC=$(dirname "$FOUND")
+          fi
+          test -f "$SRC/version1/index.html"
+          test -f "$SRC/version2/index.html"
+          wc -c "$SRC/version1/index.html" "$SRC/version2/index.html"
+          du -sh "$SRC/version1" "$SRC/version2"
+          rm -rf version1 version2
+          cp -a "$SRC/version1" version1
+          cp -a "$SRC/version2" version2
+          find version1 version2 -name .DS_Store -delete
+          rm -rf version1/__MACOSX version2/__MACOSX
+          rm -f emma-s-shopping-allege.zip
+          find version1 version2 -type f | sort
+          du -sh version1 version2
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Remplace version1 et version2 par les versions allegees"
+          git push
